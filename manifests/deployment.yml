@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: aether-deployment
+  labels:
+    app: aether
+  namespace: aether
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aether
+
+  template:
+    metadata:
+      labels:
+        app: aether
+
+    spec:
+      containers:
+        - name: aether
+          image: public.ecr.aws/v5k0s1y6/test/aether:latest
+          ports:
+            - name: http
+              containerPort: 8080
+
+
+
+

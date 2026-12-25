@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: aether
+  namespace: aether
+
+spec:
+  selector:
+    app: aether
+
+  ports:
+    - protocol: TCP
+      port: 8080 #cluster port
+      targetPort: http
